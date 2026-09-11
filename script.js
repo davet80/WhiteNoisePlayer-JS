@@ -129,7 +129,8 @@ function renderStarfield() {
     ctx.fillStyle = 'rgba(7, 9, 13, 0.45)'; // Trail effect
     ctx.fillRect(0, 0, w, h);
 
-    const speed = 2; // Constant drift, independent of playback state
+    // Same drift speed either way; direction reverses while playing
+    const speed = isPlaying ? -2 : 2;
     const centerX = w / 2;
     const centerY = h / 2;
 
@@ -140,9 +141,17 @@ function renderStarfield() {
         star.z -= speed;
 
         if (star.z < 1) {
+            // Flew past the camera (drifting forward) — respawn far away
             star.z = w;
             star.x = (Math.random() - 0.5) * w * 2;
             star.y = (Math.random() - 0.5) * h * 2;
+            star.pz = star.z;
+        } else if (star.z > w) {
+            // Receded out of range (reversed) — respawn near the camera at a
+            // random on-screen position, then drift toward the center
+            star.z = 1 + Math.random() * 4;
+            star.x = (Math.random() - 0.5) * w * (star.z / fov);
+            star.y = (Math.random() - 0.5) * h * (star.z / fov);
             star.pz = star.z;
         }
 
