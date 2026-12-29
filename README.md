@@ -1,4 +1,4 @@
-# DT Noise Gen
+# Noisefield
 
 A no-build, vanilla-JS ambient noise generator built on the Web Audio API, with a choice of animated wireframe and geometric backdrops.
 

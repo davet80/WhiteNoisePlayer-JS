@@ -1,5 +1,5 @@
 /**
- * DT Noise Gen
+ * Noisefield
  * Audio Engine & UI Controller
  *
  * Signal path (built once in initAudio):
@@ -161,6 +161,8 @@ const DEFAULTS = Object.freeze({
 });
 
 // --- Settings Persistence ---
+// Storage keys keep the original app name so settings saved before the
+// rename to Noisefield are still found
 const STORAGE_KEY = 'dt-noise-gen-settings';
 const SLOTS_KEY = 'dt-noise-gen-slots';
 const ADV_OPEN_KEY = 'dt-noise-gen-advanced-open';
@@ -1089,7 +1091,7 @@ window.addEventListener('resize', resizeScope);
 function updateMediaSession() {
     if (!('mediaSession' in navigator)) return;
     navigator.mediaSession.metadata = new MediaMetadata({
-        title: 'DT Noise Gen',
+        title: 'Noisefield',
         artist: SAMPLE_URLS[currentNoiseType] ? currentNoiseType : `${currentNoiseType} noise`
     });
     navigator.mediaSession.playbackState = isPlaying ? 'playing' : 'paused';
