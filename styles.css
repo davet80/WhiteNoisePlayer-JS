@@ -51,8 +51,8 @@ body::after {
     min-height: 48px;
 }
 
-/* Background Starfield */
-#starfield {
+/* Background canvas (animated backdrop scenes) */
+#backdrop {
     position: fixed;
     top: 0;
     left: 0;
@@ -190,6 +190,9 @@ h1 {
 .control-group:nth-child(7) { animation-delay: 0.47s; }
 .control-group:nth-child(8) { animation-delay: 0.54s; }
 .control-group:nth-child(9) { animation-delay: 0.61s; }
+.control-group:nth-child(10) { animation-delay: 0.68s; }
+.control-group:nth-child(11) { animation-delay: 0.75s; }
+.control-group:nth-child(12) { animation-delay: 0.82s; }
 
 @keyframes rise {
     from { opacity: 0; transform: translateY(10px); }
@@ -474,10 +477,17 @@ label {
 .type-control label[for="type-ocean"]::before  { background: #4dd0c4; }
 .type-control label[for="type-storm"]::before  { background: #5b6d94; }
 
+/* Backdrop scene selector */
+.bg-control {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+}
+
 /* Preset buttons */
 .preset-row {
-    display: flex;
-    gap: 8px;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
 }
 
 .preset-btn {
@@ -503,6 +513,189 @@ label {
 .preset-btn:active {
     background: var(--accent);
     color: #06231e;
+}
+
+/* Output scope */
+.scope {
+    display: block;
+    width: 100%;
+    height: 96px;
+    background: rgba(0, 0, 0, 0.28);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+}
+
+.segmented-control.mini {
+    padding: 2px;
+    gap: 2px;
+    border-radius: 999px;
+}
+
+.segmented-control.mini label {
+    padding: 4px 10px;
+    font-size: 0.58rem;
+    letter-spacing: 1.2px;
+    border-radius: 999px;
+}
+
+/* Advanced drawer */
+.advanced {
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background: rgba(0, 0, 0, 0.18);
+}
+
+.advanced summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    user-select: none;
+}
+
+.advanced summary::-webkit-details-marker {
+    display: none;
+}
+
+.summary-label {
+    font-size: 0.72rem;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--text-main);
+}
+
+.summary-hint {
+    flex: 1;
+    font-size: 0.6rem;
+    letter-spacing: 1px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.chevron {
+    width: 8px;
+    height: 8px;
+    border-right: 1.5px solid var(--text-muted);
+    border-bottom: 1.5px solid var(--text-muted);
+    transform: rotate(45deg);
+    transition: transform 0.25s ease;
+    margin-top: -4px;
+}
+
+.advanced[open] .chevron {
+    transform: rotate(-135deg);
+    margin-top: 4px;
+}
+
+.advanced summary:hover .summary-label,
+.advanced summary:hover .chevron {
+    color: var(--accent);
+    border-color: var(--accent);
+}
+
+.advanced-body {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    padding: 4px 16px 20px;
+    border-top: 1px solid var(--line);
+}
+
+.adv-sliders {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.adv-section {
+    font-size: 0.6rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    opacity: 0.8;
+    margin-top: 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px dashed var(--line);
+}
+
+.hint {
+    font-size: 0.62rem;
+    letter-spacing: 0.5px;
+    line-height: 1.5;
+    color: var(--text-dim);
+}
+
+/* Memory slots */
+.slot-row {
+    display: flex;
+    gap: 8px;
+}
+
+.slot-btn {
+    flex: 1;
+    position: relative;
+    background: rgba(0, 0, 0, 0.25);
+    border: 1px solid var(--line);
+    color: var(--text-muted);
+    font-family: 'Unbounded', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    padding: 12px 0;
+    cursor: pointer;
+    border-radius: var(--radius-md);
+    transition: all 0.2s;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    touch-action: manipulation;
+}
+
+.slot-btn:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+}
+
+.slot-btn.holding {
+    background: var(--accent-soft);
+    box-shadow: inset 0 0 0 1px var(--accent);
+    transition: background 0.6s linear;
+}
+
+.slot-btn.filled {
+    color: var(--text-main);
+    border-color: var(--line-strong);
+}
+
+.slot-btn.filled::after {
+    content: '';
+    position: absolute;
+    top: 7px;
+    right: 8px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 6px var(--accent-glow);
+}
+
+.slot-btn.flash,
+.sm-btn.flash {
+    color: #06231e;
+    background: var(--accent);
+    border-color: var(--accent);
+    font-size: 0.6rem;
+    font-family: 'IBM Plex Mono', monospace;
+}
+
+.memory-actions {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
 }
 
 /* Toggle switch (Ocean Swell) */
@@ -589,5 +782,11 @@ label {
     .segmented-control label {
         font-size: 0.65rem;
         letter-spacing: 1px;
+    }
+
+    .preset-btn {
+        font-size: 0.62rem;
+        letter-spacing: 1px;
+        padding: 10px 0;
     }
 }
